@@ -261,6 +261,12 @@
     }
 
     dots.forEach(dot => {
+      dot.setAttribute('role', 'button');
+      dot.setAttribute('tabindex', '0');
+      dot.setAttribute('aria-label', dot.dataset.label);
+      dot.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dot.click(); }
+      });
       dot.addEventListener('click', () => {
         const target = document.getElementById(dot.dataset.section);
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });

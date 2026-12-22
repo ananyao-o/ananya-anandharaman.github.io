@@ -37,8 +37,14 @@
 
   /* ── Resize ────────────────────────────────────────────────── */
   function resize() {
-    width  = canvas.width  = window.innerWidth;
-    height = canvas.height = 100;
+    width  = window.innerWidth;
+    height = 100; // drawing units; the strip is shorter on phones
+    const css = width < 768 ? 60 : 100;
+    const d = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = width * d;
+    canvas.height = css * d;
+    canvas.style.height = css + 'px';
+    ctx.setTransform(d, 0, 0, d * css / height, 0, 0);
   }
 
   /* ── Section detection ─────────────────────────────────────── */
@@ -248,7 +254,7 @@
   /* ── Draw loop ─────────────────────────────────────────────── */
   function draw() {
     ctx.clearRect(0, 0, width, height);
-    t          += reduced ? 0.3 : 1;
+    t          += reduced ? 0 : 1;
     transPulse  = Math.max(0, transPulse - 0.010);
 
     if (window.earthquakeStamp !== lastQuake) { lastQuake = window.earthquakeStamp; quakeState.elapsed = 0; }

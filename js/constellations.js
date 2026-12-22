@@ -28,8 +28,9 @@
 
   function layout() {
     const rect = section.getBoundingClientRect();
-    w = canvas.width = Math.max(1, Math.round(rect.width));
-    h = canvas.height = Math.max(1, Math.round(rect.height));
+    w = Math.max(1, Math.round(rect.width));
+    h = Math.max(1, Math.round(rect.height));
+    fitCanvas(canvas, w, h);
     const size = Math.min(w, h) * (w < 768 ? 0.2 : 0.24);
     clusters.forEach((c) => {
       const xs = c.pts.map((p) => p[0]), ys = c.pts.map((p) => p[1]);
@@ -58,9 +59,10 @@
   canvas.addEventListener('pointerleave', () => { hovered = -1; });
 
   function draw() {
+    if (!onScreen(section)) { requestAnimationFrame(draw); return; }
     ctx.clearRect(0, 0, w, h);
-    tick += reduced ? 0.004 : 0.01;
-    const base = w < 768 ? 0.55 : 1;
+    tick += reduced ? 0 : 0.01;
+    const base = w < 768 ? 0.28 : 1;
     clusters.forEach((c, i) => {
       const on = i === hovered;
       ctx.globalAlpha = base;

@@ -28,4 +28,13 @@
   }
 
   section.addEventListener('click', triggerQuake);
+
+  const hint = section.querySelector('.interaction-hint');
+  if (hint) {
+    hint.setAttribute('role', 'button');
+    hint.setAttribute('tabindex', '0');
+    hint.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); triggerQuake(); }
+    });
+  }
 })();

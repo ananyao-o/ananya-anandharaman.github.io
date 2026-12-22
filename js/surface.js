@@ -25,8 +25,9 @@
 
   function resize() {
     const rect = section.getBoundingClientRect();
-    width = canvas.width = Math.max(1, Math.round(rect.width));
-    height = canvas.height = Math.max(1, Math.round(rect.height));
+    width = Math.max(1, Math.round(rect.width));
+    height = Math.max(1, Math.round(rect.height));
+    fitCanvas(canvas, width, height);
     roadY = Math.round(height * 0.70);
     groundY = Math.round(height * 0.78);
     window.surfaceState.width = width;
@@ -162,6 +163,7 @@
   }
 
   function update() {
+    if (!onScreen(section)) { requestAnimationFrame(update); return; }
     if (!prefersReducedMotion) {
       t += 1;
       vehicles.forEach((v) => {

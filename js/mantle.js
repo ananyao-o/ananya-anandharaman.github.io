@@ -15,8 +15,9 @@
 
   function resize() {
     const rect = section.getBoundingClientRect();
-    width = canvas.width = Math.max(1, Math.round(rect.width));
-    height = canvas.height = Math.max(1, Math.round(rect.height));
+    width = Math.max(1, Math.round(rect.width));
+    height = Math.max(1, Math.round(rect.height));
+    fitCanvas(canvas, width, height);
 
     blobs = Array.from({ length: 7 }, () => ({
       x: Math.random() * width,
@@ -30,12 +31,15 @@
   }
 
   function draw() {
+    if (!onScreen(section)) { requestAnimationFrame(draw); return; }
     ctx.clearRect(0, 0, width, height);
-    t += prefersReducedMotion ? 0.004 : 0.008;
+    t += prefersReducedMotion ? 0 : 0.008;
 
     blobs.forEach((b) => {
-      b.x += b.vx + Math.sin(t + b.phase) * 0.06;
-      b.y += b.vy;
+      if (!prefersReducedMotion) {
+        b.x += b.vx + Math.sin(t + b.phase) * 0.06;
+        b.y += b.vy;
+      }
       if (b.y < -b.r) {
         b.y = height + b.r;
         b.x = Math.random() * width;

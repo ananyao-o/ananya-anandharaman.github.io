@@ -14,13 +14,15 @@
 
   function resize() {
     const rect = section.getBoundingClientRect();
-    width = canvas.width = Math.max(1, Math.round(rect.width));
-    height = canvas.height = Math.max(1, Math.round(rect.height));
+    width = Math.max(1, Math.round(rect.width));
+    height = Math.max(1, Math.round(rect.height));
+    fitCanvas(canvas, width, height);
   }
 
   function draw() {
+    if (!onScreen(section)) { requestAnimationFrame(draw); return; }
     ctx.clearRect(0, 0, width, height);
-    t += prefersReducedMotion ? 0.004 : 0.01;
+    t += prefersReducedMotion ? 0 : 0.01;
 
     const cx = width * 0.5;
     const cy = height * 0.58;

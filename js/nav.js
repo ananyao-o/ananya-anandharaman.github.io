@@ -14,6 +14,7 @@
     btn.setAttribute('aria-expanded', String(open));
     btn.textContent = open ? 'Close' : 'Menu';
   };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
   btn.addEventListener('click', () => set(!nav.classList.contains('open')));
   nav.querySelectorAll('.nav-links a').forEach((a) => a.addEventListener('click', () => set(false)));
 })();

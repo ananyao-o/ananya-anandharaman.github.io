@@ -7,12 +7,13 @@
 
   const ctx = canvas.getContext('2d');
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let frame = 0;
+  let frame = 0, W = 1, H = 1;
 
   function resize() {
     const rect = section.getBoundingClientRect();
-    canvas.width = Math.max(1, Math.round(rect.width));
-    canvas.height = Math.max(1, Math.round(rect.height));
+    W = Math.max(1, Math.round(rect.width));
+    H = Math.max(1, Math.round(rect.height));
+    fitCanvas(canvas, W, H);
   }
 
   function drawOrbitingBodies(cx, cy, phase, separation, bodyScale) {
@@ -75,10 +76,11 @@
   }
 
   function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!onScreen(section)) { requestAnimationFrame(draw); return; }
+    ctx.clearRect(0, 0, W, H);
 
-    const cx = canvas.width * 0.5;
-    const cy = canvas.height * 0.38;
+    const cx = W * 0.5;
+    const cy = H * 0.38;
 
     // One full inspiral cycle with the orbit tightening and chirping.
     const cycle = (frame % 720) / 720; // 0..1
@@ -106,7 +108,7 @@
     ctx.lineWidth = 1;
     ctx.stroke();
 
-    frame += prefersReducedMotion ? 0.16 : 1;
+    frame += prefersReducedMotion ? 0 : 1;
     requestAnimationFrame(draw);
   }
 

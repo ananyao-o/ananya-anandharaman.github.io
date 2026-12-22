@@ -59,3 +59,25 @@ nav#main-nav{padding:16px 40px;background:rgba(6,4,16,.55)}
   .wave-ann-desc,.wave-ann-sep{display:none}
   .rcard,.scard,.wcard{padding:20px}
 }
+
+/* Accessibility and small screens */
+:focus-visible{outline:3px solid #ffd9a0;outline-offset:3px}
+.cards-grid{grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}
+.nav-logo,.nav-links a,.nav-cv-btn,.nav-toggle{min-height:44px;align-items:center}
+.nav-logo,.nav-links a{display:inline-flex}
+nav#main-nav,nav#main-nav.open{padding-top:6px;padding-bottom:6px}
+#depth-bar{gap:17px}
+.depth-dot::before{content:'';position:absolute;inset:-9px}
+.contact-link{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:768px){
+  section{padding-left:20px;padding-right:20px}
+  .section-content{padding:0}
+  .hero-name{font-size:clamp(30px,10.5vw,72px)}
+  #wave-ann,#wave-ann.visible{left:10px;bottom:40px;padding:4px 10px}
+  .wave-ann-name{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .fade-in{opacity:1;transform:none}
+}

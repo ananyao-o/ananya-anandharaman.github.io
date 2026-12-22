@@ -11,7 +11,7 @@ I'm a PhD researcher in seismology at **LMU Munich** (RING project), with an Int
 ### Visit the site
 The site is a scroll from deep space down to the Earth's core, with waves that change as you go.
 
-**[Open the website](https://ananya-anandharaman.github.io)**
+**[Open the website](https://ananyao-o.github.io/ananya-anandharaman.github.io/)**
 
 ### Say hello
 - Email: ananya.anandharaman@lmu.de
